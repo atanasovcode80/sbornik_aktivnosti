@@ -2,23 +2,23 @@
 <html lang="bg">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Наръчник ЦСОП</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-800 font-sans">
 
-    <!-- Header -->
-    <header class="bg-blue-800 text-white shadow-md py-6 px-4 md:px-8">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-            <div>
-                <h1 class="text-3xl font-bold tracking-tight text-center md:text-left">Наръчник ЦСОП</h1>
-                <p class="text-blue-200 mt-1 text-center md:text-left">ЦСОП „Леда Милева“, гр. Долни Дъбник</p>
+    <!-- Header (Sticky for mobile convenience) -->
+    <header class="sticky top-0 z-40 bg-blue-800 text-white shadow-md py-4 md:py-6 px-4 md:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="w-full sm:w-auto text-center sm:text-left">
+                <h1 class="text-2xl md:text-3xl font-bold tracking-tight">Наръчник ЦСОП</h1>
+                <p class="text-blue-200 mt-1 text-sm md:text-base">ЦСОП „Леда Милева“, гр. Долни Дъбник</p>
             </div>
             
             <button 
                 onclick="pickRandomIdea()"
-                class="flex items-center gap-2 bg-yellow-400 hover:bg-yellow-500 text-blue-900 font-semibold py-2 px-5 rounded-full shadow-sm transition-all transform hover:scale-105"
+                class="w-full sm:w-auto flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-500 text-blue-900 font-semibold py-2.5 px-6 rounded-full shadow-sm transition-all transform hover:scale-105 active:scale-95"
             >
                 <span class="text-xl">🎲</span>
                 Идея на момента
@@ -27,13 +27,13 @@
     </header>
 
     <!-- Main Content -->
-    <main class="max-w-7xl mx-auto px-4 md:px-8 py-8">
+    <main class="max-w-7xl mx-auto px-4 md:px-8 py-6 md:py-8">
         
         <!-- Controls: Search & Filters -->
-        <div class="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-6 mb-10 bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-5 mb-8 bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
             
             <!-- Search Bar -->
-            <div class="relative w-full xl:w-96 flex-shrink-0">
+            <div class="relative w-full lg:w-1/2 flex-shrink-0">
                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                     <svg class="h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -42,54 +42,72 @@
                 <input
                     type="text"
                     id="search-input"
-                    class="block w-full pl-10 pr-3 py-2.5 border border-slate-200 rounded-xl leading-5 bg-slate-50 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                    class="block w-full pl-10 pr-3 py-3 border border-slate-200 rounded-xl leading-5 bg-slate-50 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-base shadow-sm"
                     placeholder="Търсене по заглавие или описание..."
                 />
             </div>
 
-            <!-- Categories -->
-            <div id="category-container" class="flex flex-wrap gap-2 justify-center xl:justify-end w-full">
-                <!-- Категориите ще се генерират динамично тук -->
+            <!-- Categories (Dropdown Menu) -->
+            <div class="relative w-full lg:w-1/2">
+                <select 
+                    id="category-select" 
+                    onchange="setCategory(this.value)"
+                    class="block w-full appearance-none bg-slate-50 border border-slate-200 text-slate-700 py-3 px-4 pr-10 rounded-xl leading-tight focus:outline-none focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 cursor-pointer transition-colors text-sm md:text-base font-medium shadow-sm"
+                >
+                    <!-- Опциите ще се генерират динамично тук -->
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-blue-800">
+                    <svg class="fill-current h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                        <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
+                    </svg>
+                </div>
             </div>
         </div>
 
         <!-- Results Info -->
-        <div class="mb-6 text-slate-500 font-medium">
+        <div class="mb-6 text-slate-500 font-medium text-sm md:text-base">
             Намерени активности: <span id="results-count" class="text-blue-700 font-bold">0</span> (от общо 475)
         </div>
 
         <!-- Ideas Grid -->
-        <div id="ideas-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div id="ideas-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
             <!-- Активностите ще се генерират динамично тук -->
         </div>
 
     </main>
 
     <!-- Footer -->
-    <footer class="bg-slate-100 border-t border-slate-200 mt-12 py-6 text-center text-slate-500 text-sm">
-        <p>Методически ресурси за специална образователна подкрепа • Изготвено за улесняване на педагогическата практика.</p>
+    <footer class="bg-slate-100 border-t border-slate-200 mt-8 py-8 text-center text-slate-500 text-sm px-4">
+        <p>Методически ресурси за специална образователна подкрепа</p>
+        <p class="mt-1">Изготвено за улесняване на педагогическата практика.</p>
     </footer>
 
-    <!-- Modal for Random Idea -->
+    <!-- Modal for Random Idea (Responsive constraints added) -->
     <div id="random-modal" class="fixed inset-0 z-50 items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm hidden" onclick="closeModal()">
         <div 
-            class="bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden transform transition-all"
+            class="bg-white rounded-3xl shadow-2xl max-w-lg w-full flex flex-col max-h-[90vh] transform transition-all"
             onclick="event.stopPropagation()"
         >
-            <div id="modal-header" class="p-6 text-center">
-                <div class="text-5xl mb-2">💡</div>
-                <h2 class="text-2xl font-bold text-white mb-1">Идея на момента</h2>
-                <p id="modal-category" class="text-white/80 text-sm font-medium"></p>
+            <!-- Modal Header (Fixed) -->
+            <div id="modal-header" class="p-6 text-center flex-shrink-0 rounded-t-3xl transition-colors">
+                <div class="text-4xl md:text-5xl mb-2">💡</div>
+                <h2 class="text-xl md:text-2xl font-bold text-white mb-1">Идея на момента</h2>
+                <p id="modal-category" class="text-white/90 text-xs md:text-sm font-medium px-2"></p>
             </div>
             
-            <div class="p-8">
-                <h3 id="modal-title" class="text-2xl font-bold text-slate-800 mb-4 text-center"></h3>
+            <!-- Modal Body (Scrollable) -->
+            <div class="p-6 overflow-y-auto flex-grow hide-scrollbar">
+                <style>
+                    .hide-scrollbar::-webkit-scrollbar { display: none; }
+                    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+                </style>
+                <h3 id="modal-title" class="text-xl md:text-2xl font-bold text-slate-800 mb-3 text-center"></h3>
                 
-                <p id="modal-desc" class="text-slate-600 text-lg text-center mb-8 leading-relaxed"></p>
+                <p id="modal-desc" class="text-slate-600 text-base md:text-lg text-center mb-6 leading-relaxed"></p>
                 
-                <div class="bg-slate-50 rounded-2xl p-5 mb-8 border border-slate-100">
-                    <div class="flex items-start gap-3 mb-3">
-                        <span class="text-xl">🎯</span>
+                <div class="bg-slate-50 rounded-2xl p-4 md:p-5 mb-6 border border-slate-100">
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="text-xl flex-shrink-0">🎯</span>
                         <div>
                             <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Цел на активността</h4>
                             <p id="modal-goal" class="text-sm font-medium text-slate-800"></p>
@@ -97,7 +115,7 @@
                     </div>
                     
                     <div class="flex items-start gap-3">
-                        <span class="text-xl">⏱</span>
+                        <span class="text-xl flex-shrink-0">⏱</span>
                         <div>
                             <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Ориентировъчно време</h4>
                             <p id="modal-duration" class="text-sm font-medium text-slate-800"></p>
@@ -107,7 +125,7 @@
                 
                 <button 
                     onclick="closeModal()"
-                    class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 rounded-xl transition-colors"
+                    class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3.5 rounded-xl transition-colors active:bg-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2"
                 >
                     Затвори
                 </button>
@@ -482,7 +500,7 @@
   { id: 331, title: 'Анализ на сюжетна картина', category: 'Езикови и говорни умения (Логопедични)', description: 'Отговор на въпроса "Какво правят децата?" при наблюдение на голямо илюстровано табло.', goal: 'Стимулиране на свързаната описателна реч.', duration: '8 мин' },
   { id: 332, title: 'Разпознаване на глаголи (Действия)', category: 'Езикови и говорни умения (Логопедични)', description: 'Показване на карта, изобразяваща съответното действие (бяга, спи, яде) след назоваването му.', goal: 'Обогатяване на глаголния речник.', duration: '6 мин' },
   { id: 333, title: 'Използване на прилагателни (Описания)', category: 'Езикови и говорни умения (Логопедични)', description: 'Описване на даден предмет с поне две характеристики (напр. червена, голяма топка).', goal: 'Обогатяване на речта с признаци и свойства на обектите.', duration: '7 мин' },
-  { id: 334, title: 'Произнасяне пред огледало', category: 'Езикови и говорни умения (Логопедични)', description: 'Повтаряне на трудни за детето звуци с осигурен зрителен контрол на артикулацията.', goal: 'Оптимизиране на звукопроизношението чрез визуална обратна връзка.', duration: '5 мин' },
+  { id: 334, title: 'Произнася пред огледало', category: 'Езикови и говорни умения (Логопедични)', description: 'Повтаряне на трудни за детето звуци с осигурен зрителен контрол на артикулацията.', goal: 'Оптимизиране на звукопроизношението чрез визуална обратна връзка.', duration: '5 мин' },
   { id: 335, title: 'Игра с думи-антоними', category: 'Езикови и говорни умения (Логопедични)', description: 'Учителят показва "ден", детето трябва да посочи картинката за "нощ".', goal: 'Развиване на асоциативното мислене и антонимните двойки.', duration: '6 мин' },
   { id: 336, title: 'Работа с абсурдни картини', category: 'Езикови и говорни умения (Логопедични)', description: 'Намиране и посочване на грешката в забавна картина (напр. куче, което лети).', goal: 'Стимулиране на критичното мислене и вербалното обосноваване.', duration: '7 мин' },
   { id: 337, title: 'Следване на двустъпкова команда', category: 'Езикови и говорни умения (Логопедични)', description: 'Изпълнение на инструкция: "Вземи молива и го сложи в кутията".', goal: 'Усъвършенстване на слуховата памет и разбирането.', duration: '5 мин' },
@@ -725,23 +743,18 @@
             });
         }
 
-        // Рендериране на бутоните за категории
+        // Рендериране на падащото меню за категории
         function renderCategories() {
-            const container = document.getElementById('category-container');
-            container.innerHTML = allCategories.map(cat => {
-                const isActive = currentCategory === cat;
-                const classes = isActive 
-                    ? 'bg-blue-600 text-white shadow-md' 
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200';
-                
-                return `<button onclick="setCategory('${cat}')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all ${classes}">${cat}</button>`;
+            const selectElement = document.getElementById('category-select');
+            selectElement.innerHTML = allCategories.map(cat => {
+                const isSelected = currentCategory === cat ? 'selected' : '';
+                return `<option value="${cat}" ${isSelected}>${cat}</option>`;
             }).join('');
         }
 
         // Промяна на категория
         window.setCategory = function(cat) {
             currentCategory = cat;
-            renderCategories();
             renderIdeas();
         }
 
@@ -761,10 +774,10 @@
 
             if (filtered.length === 0) {
                 grid.innerHTML = `
-                    <div class="col-span-full text-center py-20">
+                    <div class="col-span-full text-center py-20 px-4">
                         <div class="text-6xl mb-4">🔍</div>
-                        <h2 class="text-xl font-bold text-slate-600">Няма намерени резултати</h2>
-                        <p class="text-slate-500 mt-2">Опитайте с друга ключова дума или сменете категорията.</p>
+                        <h2 class="text-xl md:text-2xl font-bold text-slate-600">Няма намерени резултати</h2>
+                        <p class="text-slate-500 mt-2 text-sm md:text-base">Опитайте с друга ключова дума или сменете категорията.</p>
                     </div>
                 `;
                 return;
@@ -773,17 +786,17 @@
             grid.innerHTML = filtered.map(idea => {
                 const colors = getCategoryColors(idea.category);
                 return `
-                <div class="bg-white rounded-2xl shadow-sm hover:shadow-lg transition-shadow border border-slate-100 overflow-hidden flex flex-col h-full">
-                    <div class="h-2 w-full ${colors.bg}"></div>
-                    <div class="p-5 flex-grow flex flex-col">
-                        <div class="flex justify-between items-start mb-3">
-                            <span class="text-xs font-bold px-2.5 py-1 rounded-full ${colors.badge}">${idea.category}</span>
-                            <span class="flex items-center text-xs font-medium text-slate-500 bg-slate-100 px-2 py-1 rounded-full">⏱ ${idea.duration}</span>
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-slate-100 overflow-hidden flex flex-col h-full">
+                    <div class="h-2 w-full flex-shrink-0 ${colors.bg}"></div>
+                    <div class="p-4 md:p-5 flex-grow flex flex-col">
+                        <div class="flex flex-wrap justify-between items-start gap-2 mb-3">
+                            <span class="text-[11px] md:text-xs font-bold px-2.5 py-1 rounded-full ${colors.badge}">${idea.category}</span>
+                            <span class="flex items-center text-[11px] md:text-xs font-medium text-slate-500 bg-slate-100 px-2 py-1 rounded-full flex-shrink-0">⏱ ${idea.duration}</span>
                         </div>
-                        <h3 class="text-lg font-bold text-slate-800 mb-2 leading-tight">${idea.title}</h3>
+                        <h3 class="text-base md:text-lg font-bold text-slate-800 mb-2 leading-tight">${idea.title}</h3>
                         <p class="text-slate-600 text-sm mb-4 flex-grow">${idea.description}</p>
                         <div class="mt-auto bg-blue-50/50 p-3 rounded-xl border border-blue-100/50">
-                            <div class="text-xs font-bold text-blue-800 mb-1 flex items-center gap-1"><span>🎯</span> Терапевтична / Педагогическа цел:</div>
+                            <div class="text-xs font-bold text-blue-800 mb-1 flex items-center gap-1"><span>🎯</span> Цел:</div>
                             <p class="text-xs text-blue-900 leading-relaxed">${idea.goal}</p>
                         </div>
                     </div>
@@ -807,7 +820,7 @@
 
             // Настройване на данните в модала
             const header = document.getElementById('modal-header');
-            header.className = `p-6 text-center ${getModalHeaderColor(randomIdea.category)}`;
+            header.className = `p-6 text-center flex-shrink-0 rounded-t-3xl transition-colors ${getModalHeaderColor(randomIdea.category)}`;
             
             document.getElementById('modal-category').textContent = randomIdea.category;
             document.getElementById('modal-title').textContent = randomIdea.title;
@@ -824,6 +837,13 @@
             document.getElementById('random-modal').classList.add('hidden');
             document.getElementById('random-modal').classList.remove('flex');
         }
+
+        // Затваряне на модала при натискане на Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !document.getElementById('random-modal').classList.contains('hidden')) {
+                closeModal();
+            }
+        });
 
         // Стартиране
         init();
